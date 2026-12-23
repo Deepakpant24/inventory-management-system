@@ -1,0 +1,55 @@
+<div class="login-page">
+  <div class="login-card">
+    <div class="brand">
+      <div class="brand-badge">IMS</div>
+      <h1>Inventory Management Portal</h1>
+      <p>Secure access to stock operations and reports</p>
+    </div>
+
+    <!-- CLEAR RED ERROR BOX -->
+    <div class="alert-error" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+      <label class="label">Username</label>
+      <input
+        class="input"
+        type="text"
+        formControlName="username"
+        placeholder="Enter username"
+        autocomplete="username"
+      />
+      <div class="field-error"
+           *ngIf="loginForm.get('username')?.touched && loginForm.get('username')?.invalid">
+        Username is required
+      </div>
+
+      <label class="label">Password</label>
+      <div class="password-row">
+        <input
+          class="input password-input"
+          [type]="hidePassword ? 'password' : 'text'"
+          formControlName="password"
+          placeholder="Enter password"
+          autocomplete="current-password"
+        />
+        <button type="button" class="toggle-btn" (click)="hidePassword = !hidePassword">
+          {{ hidePassword ? 'Show' : 'Hide' }}
+        </button>
+      </div>
+      <div class="field-error"
+           *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid">
+        Password is required
+      </div>
+
+      <button class="submit-btn" type="submit" [disabled]="loading">
+        {{ loading ? 'Signing in...' : 'Login' }}
+      </button>
+    </form>
+
+    <div class="hint">
+      Demo: <b>admin / admin123</b> &nbsp;|&nbsp; <b>staff / staff123</b>
+    </div>
+  </div>
+</div>

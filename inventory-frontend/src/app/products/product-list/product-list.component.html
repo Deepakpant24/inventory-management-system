@@ -1,0 +1,109 @@
+<div class="page">
+  <div class="header">
+    <div>
+      <h2>Products</h2>
+      <p>Manage inventory products, SKU and stock levels</p>
+    </div>
+    <button *ngIf="isAdmin" class="primary-btn" type="button" (click)="openCreate()">+ Add Product</button>
+  </div>
+
+  <div class="success-box" *ngIf="successMessage">{{ successMessage }}</div>
+  <div class="error-box" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+  <div class="toolbar">
+    <input class="input search" placeholder="Search by name, SKU, category..."
+           [value]="searchText" (input)="onSearch($any($event.target).value)" />
+  </div>
+
+  <div class="form-card" *ngIf="showForm">
+    <h3>{{ editingId ? 'Edit Product' : 'Add Product' }}</h3>
+    <form [formGroup]="form" (ngSubmit)="save()" class="grid-form">
+      <div>
+        <label>Name</label>
+        <input class="input" formControlName="name" />
+      </div>
+      <div>
+        <label>SKU</label>
+        <input class="input" formControlName="sku" />
+      </div>
+      <div>
+        <label>Unit</label>
+        <input class="input" formControlName="unit" />
+      </div>
+      <div>
+        <label>Min Stock Level</label>
+        <input class="input" type="number" formControlName="minStockLevel" />
+      </div>
+      <div>
+        <label>Purchase Price</label>
+        <input class="input" type="number" formControlName="purchasePrice" />
+      </div>
+      <div>
+        <label>Selling Price</label>
+        <input class="input" type="number" formControlName="sellingPrice" />
+      </div>
+      <div>
+        <label>Category</label>
+        <select class="input" formControlName="categoryId">
+          <option [ngValue]="null">-- Select --</option>
+          <option *ngFor="let c of categories" [ngValue]="c.id">{{ c.name }}</option>
+        </select>
+      </div>
+      <div>
+        <label>Supplier</label>
+        <select class="input" formControlName="supplierId">
+          <option [ngValue]="null">-- Select --</option>
+          <option *ngFor="let s of suppliers" [ngValue]="s.id">{{ s.name }}</option>
+        </select>
+      </div>
+      <div class="full">
+        <label>Description</label>
+        <input class="input" formControlName="description" />
+      </div>
+      <div class="full check-row">
+        <label><input type="checkbox" formControlName="active" /> Active</label>
+      </div>
+      <div class="full actions">
+        <button class="primary-btn" type="submit" [disabled]="saving">{{ saving ? 'Saving...' : 'Save' }}</button>
+        <button class="ghost-btn" type="button" (click)="cancelForm()">Cancel</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="table-card">
+    <div *ngIf="loading" class="muted">Loading products...</div>
+    <table *ngIf="!loading">
+      <thead>
+        <tr>
+          <th>SKU</th>
+          <th>Name</th>
+          <th>Category</th>
+          <th>Stock</th>
+          <th>Min</th>
+          <th>Status</th>
+          <th *ngIf="isAdmin">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of filtered">
+          <td>{{ p.sku }}</td>
+          <td>{{ p.name }}</td>
+          <td>{{ p.categoryName || '-' }}</td>
+          <td [class.danger-text]="p.lowStock">{{ p.currentStock }}</td>
+          <td>{{ p.minStockLevel }}</td>
+          <td>
+            <span class="status" [class.active]="p.active" [class.inactive]="!p.active">
+              {{ p.active ? 'Active' : 'Inactive' }}
+            </span>
+            <span class="low" *ngIf="p.lowStock">LOW</span>
+          </td>
+          <td *ngIf="isAdmin">
+            <button class="link-btn" type="button" (click)="openEdit(p)">Edit</button>
+            <button class="link-btn danger" type="button" *ngIf="p.active" (click)="deactivate(p)">Deactivate</button>
+            <button class="link-btn success" type="button" *ngIf="!p.active" (click)="activate(p)">Activate</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

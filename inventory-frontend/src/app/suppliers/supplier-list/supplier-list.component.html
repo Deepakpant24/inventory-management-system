@@ -1,0 +1,75 @@
+<div class="page">
+  <div class="header">
+    <div>
+      <h2>Suppliers</h2>
+      <p>Manage inventory suppliers</p>
+    </div>
+    <button *ngIf="isAdmin" class="primary-btn" type="button" (click)="openCreate()">+ Add Supplier</button>
+  </div>
+
+  <div class="success-box" *ngIf="successMessage">{{ successMessage }}</div>
+  <div class="error-box" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+  <div class="form-card" *ngIf="showForm">
+    <h3>{{ editingId ? 'Edit Supplier' : 'Add Supplier' }}</h3>
+    <form [formGroup]="form" (ngSubmit)="save()">
+      <label>Name</label>
+      <input class="input" formControlName="name" placeholder="Supplier name" />
+
+      <label>Contact Person</label>
+      <input class="input" formControlName="contactPerson" />
+
+      <label>Phone</label>
+      <input class="input" formControlName="phone" />
+
+      <label>Email</label>
+      <input class="input" formControlName="email" />
+
+      <label>Address</label>
+      <input class="input" formControlName="address" />
+
+      <label class="check-row"><input type="checkbox" formControlName="active" /> Active</label>
+
+      <div class="actions">
+        <button class="primary-btn" type="submit" [disabled]="saving">{{ saving ? 'Saving...' : 'Save' }}</button>
+        <button class="ghost-btn" type="button" (click)="cancelForm()">Cancel</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="table-card">
+    <div *ngIf="loading" class="muted">Loading suppliers...</div>
+    <table *ngIf="!loading">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Contact</th>
+          <th>Phone</th>
+          <th>Email</th>
+          <th>Status</th>
+          <th *ngIf="isAdmin">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let s of suppliers">
+          <td>{{ s.id }}</td>
+          <td>{{ s.name }}</td>
+          <td>{{ s.contactPerson || '-' }}</td>
+          <td>{{ s.phone || '-' }}</td>
+          <td>{{ s.email || '-' }}</td>
+          <td>
+            <span class="status" [class.active]="s.active" [class.inactive]="!s.active">
+              {{ s.active ? 'Active' : 'Inactive' }}
+            </span>
+          </td>
+          <td *ngIf="isAdmin">
+            <button class="link-btn" type="button" (click)="openEdit(s)">Edit</button>
+            <button class="link-btn danger" type="button" *ngIf="s.active" (click)="deactivate(s)">Deactivate</button>
+            <button class="link-btn success" type="button" *ngIf="!s.active" (click)="activate(s)">Activate</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

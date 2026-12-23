@@ -1,0 +1,67 @@
+<div class="page">
+  <div class="header">
+    <div>
+      <h2>Categories</h2>
+      <p>Manage product categories</p>
+    </div>
+    <button *ngIf="isAdmin" class="primary-btn" type="button" (click)="openCreate()">+ Add Category</button>
+  </div>
+
+  <div class="success-box" *ngIf="successMessage">{{ successMessage }}</div>
+  <div class="error-box" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+  <div class="form-card" *ngIf="showForm">
+    <h3>{{ editingId ? 'Edit Category' : 'Add Category' }}</h3>
+    <form [formGroup]="form" (ngSubmit)="save()">
+      <label>Name</label>
+      <input formControlName="name" class="input" placeholder="Category name" />
+
+      <label>Description</label>
+      <input formControlName="description" class="input" placeholder="Optional description" />
+
+      <label class="check-row">
+        <input type="checkbox" formControlName="active" /> Active
+      </label>
+
+      <div class="actions">
+        <button class="primary-btn" type="submit" [disabled]="saving">
+          {{ saving ? 'Saving...' : 'Save' }}
+        </button>
+        <button class="ghost-btn" type="button" (click)="cancelForm()">Cancel</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="table-card">
+    <div *ngIf="loading" class="muted">Loading categories...</div>
+
+    <table *ngIf="!loading">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Description</th>
+          <th>Status</th>
+          <th *ngIf="isAdmin">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let c of categories">
+          <td>{{ c.id }}</td>
+          <td>{{ c.name }}</td>
+          <td>{{ c.description || '-' }}</td>
+          <td>
+            <span class="status" [class.active]="c.active" [class.inactive]="!c.active">
+              {{ c.active ? 'Active' : 'Inactive' }}
+            </span>
+          </td>
+          <td *ngIf="isAdmin">
+            <button class="link-btn" type="button" (click)="openEdit(c)">Edit</button>
+            <button class="link-btn danger" type="button" (click)="deactivate(c)" *ngIf="c.active">Deactivate</button>
+            <button class="link-btn success" type="button" (click)="activate(c)" *ngIf="!c.active">Activate</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

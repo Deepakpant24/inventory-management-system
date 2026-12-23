@@ -1,0 +1,52 @@
+<div class="page">
+  <div class="header">
+    <div>
+      <h2>Transactions</h2>
+      <p>Complete stock movement history</p>
+    </div>
+    <div class="filters">
+      <select [(ngModel)]="typeFilter" (change)="applyFilter()" class="input">
+        <option value="ALL">All Types</option>
+        <option value="STOCK_IN">STOCK_IN</option>
+        <option value="STOCK_OUT">STOCK_OUT</option>
+        <option value="ADJUSTMENT">ADJUSTMENT</option>
+      </select>
+      <button class="ghost-btn" type="button" (click)="load()">Refresh</button>
+    </div>
+  </div>
+
+  <div class="error-box" *ngIf="errorMessage">{{ errorMessage }}</div>
+  <div class="table-card">
+    <div *ngIf="loading" class="muted">Loading transactions...</div>
+    <table *ngIf="!loading">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Date</th>
+          <th>Type</th>
+          <th>Product</th>
+          <th>SKU</th>
+          <th>Qty</th>
+          <th>Prev</th>
+          <th>New</th>
+          <th>User</th>
+          <th>Reference</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let t of filtered">
+          <td>{{ t.id }}</td>
+          <td>{{ t.transactionDate | date:'short' }}</td>
+          <td><span class="badge" [attr.data-type]="t.type">{{ t.type }}</span></td>
+          <td>{{ t.productName }}</td>
+          <td>{{ t.productSku }}</td>
+          <td>{{ t.quantity }}</td>
+          <td>{{ t.previousStock }}</td>
+          <td>{{ t.newStock }}</td>
+          <td>{{ t.username }}</td>
+          <td>{{ t.reference }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,101 @@
+<div class="dashboard-page">
+  <div class="welcome-banner" *ngIf="showWelcome">
+    <span>Login successful. Welcome to Inventory Management System.</span>
+    <button type="button" class="close-btn" (click)="dismissWelcome()">×</button>
+  </div>
+
+  <div class="page-header">
+    <div>
+      <h2>Dashboard</h2>
+      <p>Live inventory overview from MySQL database</p>
+    </div>
+    <button class="refresh-btn" type="button" (click)="loadDashboard()">Refresh</button>
+  </div>
+
+  <div class="error-box" *ngIf="errorMessage">{{ errorMessage }}</div>
+  <div class="loading-box" *ngIf="loading">Loading dashboard data...</div>
+
+  <div class="cards" *ngIf="summary">
+    <div class="card">
+      <div class="card-label">Products</div>
+      <div class="card-value">{{ summary.totalProducts }}</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Categories</div>
+      <div class="card-value">{{ summary.totalCategories }}</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Suppliers</div>
+      <div class="card-value">{{ summary.totalSuppliers }}</div>
+    </div>
+    <div class="card danger">
+      <div class="card-label">Low Stock</div>
+      <div class="card-value">{{ summary.lowStockProducts }}</div>
+    </div>
+    <div class="card success">
+      <div class="card-label">Total Stock IN</div>
+      <div class="card-value">{{ summary.totalStockInVolume }}</div>
+    </div>
+    <div class="card warn">
+      <div class="card-label">Total Stock OUT</div>
+      <div class="card-value">{{ summary.totalStockOutVolume }}</div>
+    </div>
+  </div>
+
+  <div class="charts-row">
+    <div class="panel">
+      <div echarts [options]="stockChartOptions" class="chart-box"></div>
+    </div>
+    <div class="panel">
+      <div echarts [options]="productChartOptions" class="chart-box"></div>
+    </div>
+  </div>
+
+  <div class="tables-row">
+    <div class="panel">
+      <h3>Low Stock Products</h3>
+      <table *ngIf="lowStockProducts.length; else noLow">
+        <thead>
+          <tr>
+            <th>SKU</th>
+            <th>Name</th>
+            <th>Stock</th>
+            <th>Min</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of lowStockProducts">
+            <td>{{ p.sku }}</td>
+            <td>{{ p.name }}</td>
+            <td class="danger-text">{{ p.currentStock }}</td>
+            <td>{{ p.minStockLevel }}</td>
+          </tr>
+        </tbody>
+      </table>
+      <ng-template #noLow><p class="muted">No low-stock products.</p></ng-template>
+    </div>
+
+    <div class="panel">
+      <h3>Recent Transactions</h3>
+      <table *ngIf="recentTransactions.length; else noTxn">
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>Product</th>
+            <th>Qty</th>
+            <th>User</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let t of recentTransactions">
+            <td><span class="badge" [attr.data-type]="t.type">{{ t.type }}</span></td>
+            <td>{{ t.productName }}</td>
+            <td>{{ t.quantity }}</td>
+            <td>{{ t.username }}</td>
+          </tr>
+        </tbody>
+      </table>
+      <ng-template #noTxn><p class="muted">No transactions yet.</p></ng-template>
+    </div>
+  </div>
+</div>

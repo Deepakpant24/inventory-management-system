@@ -1,0 +1,26 @@
+# Build artifacts
+inventory-backend/target/
+inventory-frontend/dist/
+inventory-frontend/.angular/
+*.jar
+*.war
+*.class
+
+# Dependencies
+node_modules/
+inventory-frontend/node_modules/
+
+# Environment & secrets
+.env
+.env.*
+*.local
+
+# IDE & OS
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Logs & archives
+*.log
+*.zip

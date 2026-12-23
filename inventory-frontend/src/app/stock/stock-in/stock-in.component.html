@@ -1,0 +1,34 @@
+<div class="page">
+  <h2>Stock IN</h2>
+  <p class="sub">Add received stock to inventory</p>
+
+  <div class="success-box" *ngIf="successMessage">{{ successMessage }}</div>
+  <div class="error-box" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+  <div class="card">
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <label>Product</label>
+      <select class="input" formControlName="productId" (change)="onProductChange()">
+        <option [ngValue]="null">-- Select product --</option>
+        <option *ngFor="let p of products" [ngValue]="p.id">
+          {{ p.name }} ({{ p.sku }}) — Stock: {{ p.currentStock }}
+        </option>
+      </select>
+
+      <div class="info" *ngIf="selectedProduct">
+        Current stock: <b>{{ selectedProduct.currentStock }}</b> |
+        Min level: <b>{{ selectedProduct.minStockLevel }}</b>
+      </div>
+
+      <label>Quantity</label>
+      <input class="input" type="number" min="1" formControlName="quantity" />
+
+      <label>Reference / Remarks</label>
+      <input class="input" formControlName="reference" placeholder="PO number / reason" />
+
+      <button class="primary-btn" type="submit" [disabled]="saving">
+        {{ saving ? 'Processing...' : 'Record Stock IN' }}
+      </button>
+    </form>
+  </div>
+</div>

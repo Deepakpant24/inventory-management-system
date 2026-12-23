@@ -1,0 +1,84 @@
+<div class="page">
+  <div class="header">
+    <div>
+      <h2>Inventory Reports</h2>
+      <p>Real data reports from database</p>
+    </div>
+    <button class="ghost-btn" type="button" (click)="load()">Refresh</button>
+  </div>
+
+  <div class="tabs">
+    <button type="button" [class.active]="activeTab==='inventory'" (click)="setTab('inventory')">Current Inventory</button>
+    <button type="button" [class.active]="activeTab==='low'" (click)="setTab('low')">Low Stock</button>
+    <button type="button" [class.active]="activeTab==='transactions'" (click)="setTab('transactions')">Transactions</button>
+  </div>
+
+  <div class="error-box" *ngIf="errorMessage">{{ errorMessage }}</div>
+  <div class="muted" *ngIf="loading">Loading reports...</div>
+
+  <div class="table-card" *ngIf="!loading && activeTab==='inventory'">
+    <h3>Current Inventory Report</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>SKU</th><th>Product</th><th>Category</th><th>Stock</th><th>Min</th><th>Supplier</th><th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of products">
+          <td>{{ p.sku }}</td>
+          <td>{{ p.name }}</td>
+          <td>{{ p.categoryName || '-' }}</td>
+          <td>{{ p.currentStock }}</td>
+          <td>{{ p.minStockLevel }}</td>
+          <td>{{ p.supplierName || '-' }}</td>
+          <td>{{ p.active ? 'Active' : 'Inactive' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-card" *ngIf="!loading && activeTab==='low'">
+    <h3>Low Stock Report</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>SKU</th><th>Product</th><th>Stock</th><th>Min Level</th><th>Category</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of lowStock">
+          <td>{{ p.sku }}</td>
+          <td>{{ p.name }}</td>
+          <td class="danger-text">{{ p.currentStock }}</td>
+          <td>{{ p.minStockLevel }}</td>
+          <td>{{ p.categoryName || '-' }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="muted" *ngIf="!lowStock.length">No low-stock products.</p>
+  </div>
+
+  <div class="table-card" *ngIf="!loading && activeTab==='transactions'">
+    <h3>Transaction Report</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th><th>Type</th><th>Product</th><th>Qty</th><th>Prev</th><th>New</th><th>User</th><th>Reference</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let t of transactions">
+          <td>{{ t.transactionDate | date:'short' }}</td>
+          <td>{{ t.type }}</td>
+          <td>{{ t.productName }}</td>
+          <td>{{ t.quantity }}</td>
+          <td>{{ t.previousStock }}</td>
+          <td>{{ t.newStock }}</td>
+          <td>{{ t.username }}</td>
+          <td>{{ t.reference }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
